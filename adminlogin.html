@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRailNet</title>
+    <link rel="stylesheet" href="front.css">
+    <link rel="icon" href="./images/railicon.jpg">
+    <link rel="script" href="front.js">
+    <style>
+        #date-time {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            margin-top: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <nav>
+            <h1 style="padding: 10px; padding-left: 30px; display:inline-block">
+              SmartRailNet
+            </h1>
+            <div id="date-time" style="display: inline-block; padding-left: 70%;"></div>
+        </nav>
+    </div>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0'); 
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const formattedDate = `${day}-${month}-${year}`;
+            const formattedTime = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('date-time').textContent = `${formattedDate} ${formattedTime}`;
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); 
+    </script>
+    <br><br>
+    <div class="login">
+        <center>
+            <h1>Admin Login</h1>
+            <form id="adloginForm">
+                <table>
+                    <tr>
+                        <td><label for="username">Username:</label></td>
+                        <td><input type="text" id="username" name="username" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="password">Password:</label></td>
+                        <td><input type="password" id="password" name="password" required></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: center;">
+                            <button type="button" onclick="checkLogin()">Submit</button>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </center>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const allowedUsernames = ["Aravindhan", "Baarath", "Balaji", "Antony", "Abijith", "Yuvaprabha"];
+
+            if (allowedUsernames.includes(username) && password === '4321') {
+                window.location.href = 'admin_page.php';  // Redirect to admin_page.php
+            } else {
+                alert('Username or password is incorrect');
+            }
+        }
+    </script>
+</body>
+</html>

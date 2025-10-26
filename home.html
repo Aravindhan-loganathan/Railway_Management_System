@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRailNet</title>
+    <link rel="stylesheet" href="front.css">
+    <link rel="icon" href="./images/railicon.jpg">
+    <link rel="script" href="front.js">
+    <style>
+        #date-time {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            margin-top: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <nav>
+            <h1 style="padding: 10px; padding-left: 30px; display:inline-block">
+              SmartRailNet
+            </h1>
+            <div id="date-time" style="display: inline-block;padding-left: 70%;"></div>
+        </nav>
+    </div>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0'); 
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const formattedDate = `${day}-${month}-${year}`;
+            const formattedTime = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('date-time').textContent = `${formattedDate} ${formattedTime}`;
+        }
+
+       
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); 
+    </script>
+    <br><br>
+    <div style="background-color: black;">
+    <div class="indrail">
+        <p style="padding-left: 30px;font-size: larger; display: inline-block;padding-right: 30px; font-weight: bold;">Indian Railways</p>
+    </div>
+    
+    <div class="ir">
+        
+        <ul style="display: inline;">
+            <li><a href="home.html" class="links">Home </a>  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+            <li><a href="trains.php" class="links">Trains  </a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+            <li><a href="trainbooking.html" class="links">Ticket Booking  </a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+            <li><a href="tckcancelation.html" class="links">Ticket Cancellation </a>  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+            <li>History of Booking   &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+            <li><a href="tourists_places.php" class="links">Tourist Places</a>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+
+        </ul>
+    
+    </div>
+    </div>
+    <br>
+    <br>
+    <div class="container">
+        <div class="left">
+            <img src="./images/logo.jpg" alt="Descriptive Image">
+        </div>
+        <div class="right">
+            <div class="text"><marquee behaviour="" direction="up">
+                Welcome to Smart Rail Net—streamlining railway operations for safer, faster, and more efficient travel. Our comprehensive solutions are designed to optimize scheduling, manage resources, monitor trains in real-time, and ensure a smooth experience for both passengers and railway staff.
+                Passenger safety is a paramount priority for Indian Railways, reflecting its commitment to providing secure and reliable transportation for millions of travelers across the nation. With one of the world’s largest rail networks, Indian Railways serves as a lifeline for people from all walks of life, connecting cities, towns, and remote regions. Ensuring passenger safety encompasses implementing robust security measures, maintaining track and equipment quality, deploying advanced monitoring systems, and adhering to rigorous safety protocols. Our dedicated team continually works to enhance safety standards by upgrading technology, improving infrastructure, and training personnel to handle emergencies swiftly and efficiently. By prioritizing passenger safety, Indian Railways strives to make every journey comfortable, secure, and reassuring, fostering trust and confidence among its valued passengers.
+                At Smart Rail Net, we are committed to transforming railway operations. With advanced technology and an intuitive interface, we provide railway operators with the tools needed to manage day-to-day activities seamlessly. Our system enables faster decision-making, proactive maintenance, and enhanced passenger service.          
+            </marquee></div>
+        </div>
+    </div>
+    <br><br>
+    <div class="products" style="text-align: center;">
+        <div class="box">
+            <center><img src="./images/manali.jpeg" width="170" height="220"></center>
+           <div class="write"><center><h2>Manali</h2></center></div>
+        </div>
+        <div class="box" style="margin-left: 150px;">
+            <center><img src="./images/Mumbaitogoa.jpeg" width="170" height="220"></center>
+           <div class="write"><center><h2>Mumbai-Goa</center></h2></center></div>
+        </div>
+        
+    </div><br>
+    <div class="contact">
+        <p>For more details contact us:</p>
+        <p>+91 73737 74747</p>
+        <p>irctsrn@gmail.com</p>
+        <p>Download the application throught play store:</p><a href="https://play.google.com/store/apps/details?id=cris.org.in.prs.ima&hl=en-US&pli=1">IRCTC</a>
+        <p> At Smart Rail Net, we are committed to transforming railway operations. With advanced technology and an intuitive interface, we provide railway operators with the tools needed to manage day-to-day activities seamlessly. Our system enables faster decision-making, proactive maintenance, and enhanced passenger service.          
+        </p></div>

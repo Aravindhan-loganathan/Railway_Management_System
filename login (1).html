@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRailNet</title>
+    <link rel="stylesheet" href="front.css">
+    <link rel="icon" href="./images/railicon.jpg">
+    <style>
+        #date-time {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            margin-top: 20px;
+            color: white;
+        }
+        .error-message {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <nav>
+            <h1 style="padding: 10px; padding-left: 30px; display:inline-block">
+              SmartRailNet
+            </h1>
+            <div id="date-time" style="display: inline-block; padding-left: 70%;"></div>
+        </nav>
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0'); 
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const formattedDate = `${day}-${month}-${year}`;
+            const formattedTime = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('date-time').textContent = `${formattedDate} ${formattedTime}`;
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); 
+    </script>
+    <br><br>
+    <center>
+        <div class="login">
+            <h1>Login</h1>
+            <form id="loginForm" onsubmit="return false;">
+                <table>
+                  <tr>
+                    <td><label for="username">Username:</label></td>
+                    <td><input type="text" id="username" name="username" required></td>
+                  </tr>
+                  <tr>
+                    <td><label for="password">Password:</label></td>
+                    <td><input type="password" id="password" name="password" required></td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" style="text-align: center;">
+                      <button type="button" onclick="login()">Login</button>
+                    </td>
+                  </tr>
+                </table>
+                <p id="message" class="error-message"></p>
+            </form>
+        </div>
+
+        <script>
+        async function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            try {
+                const response = await fetch("login.php", { // Change to your PHP file path
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+                });
+
+                const data = await response.json();
+                document.getElementById("message").innerText = data.message; // Display the message
+
+                if (data.success) {
+                    // Redirect to home page or restricted page
+                    window.location.href = "home.html"; // Change this to your home/restricted page
+                } else {
+                    // If login failed, do not redirect, just show the error message
+                    document.getElementById("message").innerText = data.message; // Ensure the error message is displayed
+                }
+
+            } catch (error) {
+                document.getElementById("message").innerText = "Error: Unable to connect to the server.";
+            }
+        }
+        </script>
+    </center>
+</body>
+</html>

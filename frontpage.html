@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRailNet</title>
+    <link rel="stylesheet" href="front.css">
+    <link rel="icon" href="./images/railicon.jpg">
+    <style>
+        #date-time {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            margin-top: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <nav>
+            <h1 style="padding: 10px; padding-left: 30px; display:inline-block">
+              SmartRailNet
+            </h1>
+            <div id="date-time" style="display: inline-block;padding-left: 60%;"></div>
+            <a href="login.html"><button class="adlogin">Login</button></a>
+            <a href="adminlogin.html"><button class="adlogin">Admin Login</button></a>
+        </nav>
+    </div>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0'); 
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const formattedDate = `${day}-${month}-${year}`;
+            const formattedTime = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('date-time').textContent = `${formattedDate} ${formattedTime}`;
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); 
+    </script>
+    <br><br>
+    <div style="background-color: black;">
+        <div class="indrail">
+            <p style="padding-left: 30px; font-size: larger; display: inline-block; padding-right: 30px; font-weight: bold;">Indian Railways</p>
+        </div>
+        
+        <div class="ir">
+            <ul style="display: inline;">
+                <li>Home &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+                <li>Trains &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+                <li>Ticket Booking &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+                <li>Ticket Cancellation &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+                <li>History of Booking &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+                <li>Tourist places &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li>
+            </ul>
+        </div>
+        <br>
+    </div>
+    <div class="background-division">
+        <div class="Create">
+            <h2>Create Account</h2>
+            <form id="accountForm" action="account_creation.php" method="POST"> <!-- Make sure to set action to your PHP file -->
+                <table>
+                    <tr>
+                        <td><label for="username">Username:</label></td>
+                        <td><input type="text" id="username" name="username" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="password">Password:</label></td>
+                        <td><input type="password" id="password" name="password" required></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><button type="submit" style="cursor: pointer;">Create Account</button></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

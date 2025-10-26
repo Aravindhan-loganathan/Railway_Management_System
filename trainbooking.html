@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRailNet</title>
+    <link rel="stylesheet" href="front.css">
+    <link rel="icon" href="./images/railicon.jpg">
+    <style>
+        #date-time {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            margin-top: 20px;
+            color: white;
+        }
+        #message {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            color: green;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <nav>
+            <h1 style="padding: 10px; padding-left: 30px; display:inline-block">
+              SmartRailNet
+            </h1>
+            <div id="date-time" style="display: inline-block;padding-left: 70%;"></div>
+        </nav>
+    </div>
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0'); 
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const formattedDate = `${day}-${month}-${year}`;
+            const formattedTime = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('date-time').textContent = `${formattedDate} ${formattedTime}`;
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); 
+    </script>
+    <br><br>
+    <div class="login">
+        <h2 style="text-align: center;">Train Booking Form</h2>
+        <form id="bookingForm" method="post" onsubmit="event.preventDefault(); generateOTP();">
+            <center>
+                <table>
+                    <tr>
+                        <td>Passenger Name:</td>
+                        <td><input type="text" name="passengerName" id="passengerName" required></td>
+                    </tr>
+                    <tr>
+                        <td>Train Number:</td>
+                        <td><input type="number" name="trainNumber" id="trainNumber" required></td>
+                    </tr>
+                    <tr>
+                        <td>Departure Date:</td>
+                        <td><input type="date" name="departureDate" id="departureDate" required></td>
+                    </tr>
+                    <tr>
+                        <td>From Station:</td>
+                        <td><input type="text" name="fromStation" id="fromStation" required></td>
+                    </tr>
+                    <tr>
+                        <td>To Station:</td>
+                        <td><input type="text" name="toStation" id="toStation" required></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: center;">
+                            <button type="button" onclick="generateOTP()">Book</button>
+                        </td>
+                    </tr>
+                </table>
+            </center>
+        </form>
+        <div id="message"></div> <!-- Success/Error message will appear here -->
+    </div>
+
+    <script>
+        let generatedOTP;
+
+        function generateOTP() {
+            // Generate a random 4-digit OTP
+            generatedOTP = Math.floor(1000 + Math.random() * 9000);
+            alert("Your OTP is: " + generatedOTP);
+
+            // Prompt the user to enter the OTP
+            const enteredOTP = prompt("Please enter the OTP:");
+
+            // Check if the entered OTP matches the generated OTP
+            if (enteredOTP == generatedOTP) {
+                alert("OTP verified.");
+                submitForm(); // Call the function to submit the form after OTP is verified
+            } else {
+                alert("Incorrect OTP, booking failed.");
+            }
+        }
+
+        function submitForm() {
+            // Gather form data
+            const formData = new FormData(document.getElementById("bookingForm"));
+
+            // Send data to server without reloading
+            fetch("process_booking.php", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("message").textContent = data; // Display the server response
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                document.getElementById("message").textContent = "An error occurred while booking.";
+            });
+        }
+    </script>
+</body>
+</html>
